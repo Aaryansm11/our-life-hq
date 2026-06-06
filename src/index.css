@@ -1,0 +1,223 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Fraunces", Georgia, serif;
+  --font-sans: "Hanken Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* warm editorial palette */
+  --color-cream: #fbf6ee;
+  --color-cream-deep: #f4ebdd;
+  --color-ink: #2b2420;
+  --color-ink-soft: #8a7d72;
+
+  --color-coral: #c75b39;
+  --color-coral-light: #e07856;
+  --color-sage: #6b7f6e;
+  --color-gold: #d9a441;
+
+  --color-sun-1: #f6c97a;
+  --color-sun-2: #e07856;
+  --color-sun-3: #c75b39;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background-color: var(--color-cream);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: var(--font-serif);
+}
+
+/* ============================================================
+   Animated aurora background — slow drifting warm blobs
+   ============================================================ */
+.aurora {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  background: var(--color-cream);
+}
+.aurora::before,
+.aurora::after {
+  content: "";
+  position: absolute;
+  width: 60vw;
+  height: 60vw;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.55;
+  will-change: transform;
+}
+.aurora::before {
+  background: radial-gradient(circle, var(--color-sun-1), transparent 65%);
+  top: -10vw;
+  left: -10vw;
+  animation: drift1 22s ease-in-out infinite alternate;
+}
+.aurora::after {
+  background: radial-gradient(circle, var(--color-coral-light), transparent 65%);
+  bottom: -15vw;
+  right: -10vw;
+  animation: drift2 26s ease-in-out infinite alternate;
+}
+.aurora-3 {
+  position: absolute;
+  width: 45vw;
+  height: 45vw;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.4;
+  background: radial-gradient(circle, #e7d5ff, transparent 65%);
+  top: 30%;
+  left: 40%;
+  animation: drift3 30s ease-in-out infinite alternate;
+}
+@keyframes drift1 {
+  to {
+    transform: translate(25vw, 15vh) scale(1.2);
+  }
+}
+@keyframes drift2 {
+  to {
+    transform: translate(-20vw, -12vh) scale(1.15);
+  }
+}
+@keyframes drift3 {
+  to {
+    transform: translate(-15vw, 18vh) scale(0.85);
+  }
+}
+
+/* paper grain overlay */
+.grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* glass surface */
+.glass {
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+/* shimmer sweep (used on hero text / highlights) */
+.shimmer {
+  background: linear-gradient(
+    100deg,
+    var(--color-coral) 20%,
+    var(--color-gold) 40%,
+    var(--color-coral-light) 60%,
+    var(--color-coral) 80%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 6s linear infinite;
+}
+@keyframes shimmer {
+  to {
+    background-position: 200% center;
+  }
+}
+
+/* confetti */
+.confetti-piece {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+  animation: confetti-fall linear forwards;
+}
+@keyframes confetti-fall {
+  to {
+    transform: translateY(110vh) rotate(540deg);
+    opacity: 0;
+  }
+}
+
+/* ============================================================
+   Nether portal — purple swirling glow
+   ============================================================ */
+.portal-frame {
+  border: 10px solid #2a0f3a;
+  box-shadow: 0 0 60px 10px rgba(168, 85, 247, 0.6), inset 0 0 80px rgba(124, 58, 237, 0.7);
+  background: #1a0526;
+}
+.portal-swirl {
+  background:
+    radial-gradient(circle at 50% 50%, rgba(192, 132, 252, 0.55), transparent 60%),
+    conic-gradient(
+      from 0deg,
+      #7c3aed,
+      #a855f7,
+      #6d28d9,
+      #c084fc,
+      #4c1d95,
+      #7c3aed
+    );
+  filter: blur(6px) saturate(140%);
+  opacity: 0.65;
+  animation: portal-spin 12s linear infinite;
+}
+@keyframes portal-spin {
+  to {
+    transform: rotate(360deg) scale(1.1);
+  }
+}
+
+/* leaflet tweaks */
+.leaflet-container {
+  font-family: var(--font-sans);
+  border-radius: 1.5rem;
+}
+
+/* scrollbars */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(199, 91, 57, 0.3);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(199, 91, 57, 0.5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
